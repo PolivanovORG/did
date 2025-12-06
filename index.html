@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Образовательные технологии в СПО и ДОП</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg-base: #ffffff;
+            --color-bg-elevated: #f8fafc;
+            --color-bg-surface: #f1f5f9;
+            --color-text-primary: #1e293b;
+            --color-text-secondary: #334155;
+            --color-text-muted: #64748b;
+            --color-accent: #0ea5e9;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: var(--color-bg-base);
+            color: var(--color-text-primary);
+            overflow-x: hidden;
+        }
+
+        .slide {
+            width: 960px;
+            height: 540px;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-shrink: 0;
+            padding: 4rem;
+            flex-direction: column;
+            background-color: var(--color-bg-base);
+            color: var(--color-text-primary);
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide.title-slide {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3.75rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--color-text-secondary);
+            margin-bottom: 3rem;
+        }
+
+        .author {
+            font-size: 1rem;
+            color: var(--color-text-muted);
+            margin-top: 2rem;
+        }
+
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .two-column {
+            display: flex;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .column {
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+            background-color: var(--color-bg-surface);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: var(--color-accent);
+            color: var(--color-bg-elevated);
+            padding: 0.75rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #334155;
+            color: var(--color-text-secondary);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .card {
+            background-color: var(--color-bg-surface);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--color-accent);
+            margin: 0.75rem 0;
+        }
+
+        .card h4 {
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--color-text-secondary);
+        }
+
+        .highlight {
+            background-color: var(--color-accent);
+            color: var(--color-bg-elevated);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .icon-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+
+        .icon-item {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .icon-emoji {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .icon-label {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+        }
+
+        .metric {
+            background-color: var(--color-accent);
+            color: var(--color-bg-elevated);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 0.5rem;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Слайд 1: Титульный -->
+    <section class="slide title-slide">
+        <h1>Образовательные технологии в СПО и ДОП</h1>
+        <p class="subtitle">Современные подходы и классификация</p>
+        <p class="author">Поливанов Евгений Дмитриевич<br>Московский городской педагогический университет</p>
+        <p class="author" style="margin-top: 2rem; font-size: 0.9rem; color: #94a3b8;">2025</p>
+    </section>
+
+    <!-- Слайд 2: Актуальность проблемы -->
+    <section class="slide">
+        <div class="content">
+            <h2>Актуальность проблемы</h2>
+            <ul>
+                <li><strong>Цифровизация</strong> образования</li>
+                <li><strong>Изменение требований</strong> рынка труда</li>
+                <li><strong>Необходимость</strong> формирования новых компетенций</li>
+                <li><strong>Развитие ИИ</strong> и нейросетевых технологий</li>
+            </ul>
+            <p style="margin-top: 1.5rem; font-style: italic; color: #cbd5e1;">Нейросети как ключевой элемент ИИ открывают новые горизонты в преподавании, позволяя создавать инновационные образовательные решения</p>
+        </div>
+    </section>
+
+    <!-- Слайд 3: Цель исследования -->
+    <section class="slide">
+        <div class="content">
+            <h2>Цель исследования</h2>
+            <div class="card" style="margin-top: 2rem;">
+                <p>Разработка комплексной классификации образовательных технологий, применяемых в среднем профессиональном и дополнительном образовании, с учетом современных тенденций цифровизации и компетентностного подхода к обучению</p>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <h3 style="font-size: 1.5rem; color: var(--color-accent);">Критерии классификации:</h3>
+                <ul style="margin-top: 0.75rem;">
+                    <li>Уровень цифровизации</li>
+                    <li>Направленность на формирование компетенций</li>
+                    <li>Форма реализации и интерактивность</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 4: Классификация - часть 1 -->
+    <section class="slide">
+        <div class="content">
+            <h2>Классификация технологий (1/2)</h2>
+            <table>
+                <tr>
+                    <th>По уровню цифровизации</th>
+                    <th>Характеристика</th>
+                    <th>Примеры</th>
+                </tr>
+                <tr>
+                    <td><strong>Традиционные</strong></td>
+                    <td>Минимальное использование цифровых инструментов</td>
+                    <td>Деловые игры, кейс-стади, проектная деятельность</td>
+                </tr>
+                <tr>
+                    <td><strong>Цифровые</strong></td>
+                    <td>Полностью реализуются в цифровой среде</td>
+                    <td>LMS (Moodle), виртуальные лаборатории, нейросетевые ассистенты</td>
+                </tr>
+                <tr>
+                    <td><strong>Гибридные</strong></td>
+                    <td>Сочетание очных и цифровых форматов</td>
+                    <td>Blended learning, смешанное обучение</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Слайд 5: Классификация - часть 2 -->
+    <section class="slide">
+        <div class="content">
+            <h2>Классификация технологий (2/2)</h2>
+            <table>
+                <tr>
+                    <th>По направленности</th>
+                    <th>Цель</th>
+                </tr>
+                <tr>
+                    <td><strong>Практико-ориентированные</strong></td>
+                    <td>Формирование профессиональных навыков через практические задачи</td>
+                </tr>
+                <tr>
+                    <td><strong>Развивающие</strong></td>
+                    <td>Формирование мышления и когнитивных способностей</td>
+                </tr>
+                <tr>
+                    <td><strong>Личностно-ориентированные</strong></td>
+                    <td>Развитие профессиональной субъектности и soft skills</td>
+                </tr>
+                <tr>
+                    <td><strong>По форме реализации</strong></td>
+                    <td><strong>Очные | Дистанционные | Смешанные</strong></td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Слайд 6: Формы реализации -->
+    <section class="slide">
+        <div class="content">
+            <h2>Формы реализации технологий</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>🎓 Очные</h4>
+                    <p>Непосредственное взаимодействие участников, интерактивные семинары, тренинги, мастер-классы</p>
+                </div>
+                <div class="card">
+                    <h4>💻 Дистанционные</h4>
+                    <p>Обучение в онлайн-среде, электронные курсы, вебинары, мобильное обучение</p>
+                </div>
+                <div class="card">
+                    <h4>🔄 Смешанные</h4>
+                    <p>Комбинирование очных и дистанционных форматов, флиппед классрум, модульное обучение</p>
+                </div>
+                <div class="card">
+                    <h4>🚀 Гибридные</h4>
+                    <p>Синтез лучших практик традиционного обучения с цифровыми возможностями</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 7: По предметной направленности -->
+    <section class="slide">
+        <div class="content">
+            <h2>Технологии по дисциплинам</h2>
+            <div class="card">
+                <h4>📚 Гуманитарные дисциплины</h4>
+                <p>Контекстное обучение, семиотическая интерпретация, диалоговые технологии</p>
+            </div>
+            <div class="card">
+                <h4>⚙️ Технические дисциплины</h4>
+                <p>Виртуальные симуляторы, интегративное проектирование, технология продуктивного обучения</p>
+            </div>
+            <div class="card">
+                <h4>🔬 Естественнонаучные дисциплины</h4>
+                <p>Виртуальные лаборатории, иммерсивные технологии (VR/AR), исследовательские проекты</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 8: Эффективность технологий -->
+    <section class="slide">
+        <div class="content">
+            <h2>Эффективность образовательных технологий</h2>
+            <table style="font-size: 0.85rem;">
+                <tr>
+                    <th>Технология</th>
+                    <th>Показатель эффективности</th>
+                </tr>
+                <tr>
+                    <td><strong>Кейс-технология</strong></td>
+                    <td>+22% усвоения; 100% студентов оценили как полезную</td>
+                </tr>
+                <tr>
+                    <td><strong>Модульное обучение (Moodle)</strong></td>
+                    <td>+18% к среднему баллу; +31% по дистанционным темам</td>
+                </tr>
+                <tr>
+                    <td><strong>Продуктивное обучение</strong></td>
+                    <td>Оценка 4,6/5 баллов за реализацию</td>
+                </tr>
+                <tr>
+                    <td><strong>Диалоговые технологии</strong></td>
+                    <td>Снижение агрессии: 42% → 17% за 7 лет</td>
+                </tr>
+                <tr>
+                    <td><strong>Нейросетевые инструменты</strong></td>
+                    <td>+15-20% ускорение освоения с персонализацией</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Слайд 9: Ключевые тенденции -->
+    <section class="slide">
+        <div class="content">
+            <h2>Ключевые тенденции</h2>
+            <div class="card">
+                <h4>1️⃣ От знаний к компетенциям</h4>
+                <p>Переход от формального усвоения знаний к формированию профессиональных компетенций через практические задачи</p>
+            </div>
+            <div class="card">
+                <h4>2️⃣ Индивидуализация обучения</h4>
+                <p>Нейросетевые технологии, адаптивные системы, персонализированные образовательные траектории</p>
+            </div>
+            <div class="card">
+                <h4>3️⃣ Развитие самостоятельности</h4>
+                <p>Формирование умений самостоятельной познавательной деятельности в условиях модульного обучения</p>
+            </div>
+            <div class="card">
+                <h4>4️⃣ Гибридные технологии</h4>
+                <p>Сочетание очного и дистанционного форматов показывает наибольшую эффективность</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 10: Диалоговое образовательное пространство -->
+    <section class="slide">
+        <div class="content">
+            <h2>Диалоговое образовательное пространство</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <p><strong>Необходимость:</strong> Переход от односторонней коммуникации к многосторонней коммуникации в образовательном процессе</p>
+            </div>
+            <div class="card" style="margin-bottom: 1rem;">
+                <p><strong>Цель:</strong> Включение всех участников образовательного процесса в диалогическое педагогическое взаимодействие</p>
+            </div>
+            <div class="card">
+                <p><strong>Результат:</strong> Формирование коммуникативной компетенции и развитие гармоничных межличностных отношений студентов</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 11: Факторы цифровой революции -->
+    <section class="slide">
+        <div class="content">
+            <h2>Факторы цифровой революции в образовании</h2>
+            <div class="icon-row">
+                <div class="icon-item">
+                    <div class="icon-emoji">⚡</div>
+                    <div class="icon-label">Оптимизация работы преподавателей</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-emoji">💾</div>
+                    <div class="icon-label">Доступность технологий</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-emoji">🎯</div>
+                    <div class="icon-label">Новые парадигмы образования</div>
+                </div>
+                <div class="icon-item">
+                    <div class="icon-emoji">👤</div>
+                    <div class="icon-label">Индивидуализация обучения</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 12: Требования к преподавателю -->
+    <section class="slide">
+        <div class="content">
+            <h2>Требования к современному преподавателю</h2>
+            <ul style="margin-top: 1.5rem;">
+                <li><strong>ИКТ-компетенции:</strong> Владение информационно-коммуникационными технологиями</li>
+                <li><strong>Самоорганизация:</strong> Эффективное управление учебным процессом</li>
+                <li><strong>Творческий подход:</strong> Инновационные методы преподавания</li>
+                <li><strong>Критическое мышление:</strong> Аналитический подход к выбору технологий</li>
+                <li><strong>Адаптивность:</strong> Реагирование на изменения рынка труда</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Слайд 13: Виды самостоятельной деятельности -->
+    <section class="slide">
+        <div class="content">
+            <h2>Виды самостоятельной познавательной деятельности</h2>
+            <table style="font-size: 0.9rem;">
+                <tr>
+                    <th>Уровень</th>
+                    <th>Описание</th>
+                </tr>
+                <tr>
+                    <td><strong>Уровень 1</strong></td>
+                    <td>Определение целей и планирование под руководством педагога</td>
+                </tr>
+                <tr>
+                    <td><strong>Уровень 2</strong></td>
+                    <td>Постановка цели с помощью преподавателя; планирование самостоятельно</td>
+                </tr>
+                <tr>
+                    <td><strong>Уровень 3</strong></td>
+                    <td>При освоении задания преподавателя — самостоятельное планирование и постановка целей</td>
+                </tr>
+                <tr>
+                    <td><strong>Уровень 4</strong></td>
+                    <td>Полностью автономная самостоятельная деятельность студента</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Слайд 14: Преимущества дистанционного обучения -->
+    <section class="slide">
+        <div class="content">
+            <h2>Результаты дистанционного обучения</h2>
+            <div class="grid-2">
+                <div class="metric">
+                    <div class="metric-value">✓</div>
+                    <div class="metric-label">Оптимизация учебного процесса</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">↑</div>
+                    <div class="metric-label">Активизация учебной деятельности</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">📊</div>
+                    <div class="metric-label">Систематизация работы студентов</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">⭐</div>
+                    <div class="metric-label">Повышение качества обучения</div>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; text-align: center; color: #cbd5e1;">Мониторинг успеваемости демонстрирует позитивные изменения при использовании системы дистанционного обучения</p>
+        </div>
+    </section>
+
+    <!-- Слайд 15: Модульное обучение -->
+    <section class="slide">
+        <div class="content">
+            <h2>Модульное обучение</h2>
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h4>Преимущества модульного подхода:</h4>
+                <p>Модульное построение курсов обеспечивает доступность и гибкость образовательной программы</p>
+            </div>
+            <ul>
+                <li>Структурированное представление контента</li>
+                <li>Возможность асинхронного обучения</li>
+                <li>Повышение эффективности и прочности знаний</li>
+                <li>Развитие самостоятельных умений студентов</li>
+                <li>Оптимизация процесса обучения</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Слайд 16: Проектное обучение -->
+    <section class="slide">
+        <div class="content">
+            <h2>Технология продуктивного обучения</h2>
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h4>Принцип:</h4>
+                <p>Постановка перед студентами задачи разработки авторского программного продукта на старших курсах</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>👤 Индивидуальная работа</h4>
+                    <p>Разработка собственного проекта и портфолио</p>
+                </div>
+                <div class="card">
+                    <h4>👥 Групповая работа</h4>
+                    <p>Сотрудничество в области программирования и проектирования</p>
+                </div>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.95rem; color: #cbd5e1;"><strong>Результат:</strong> Формирование профессиональных умений и метапредметных компетенций</p>
+        </div>
+    </section>
+
+    <!-- Слайд 17: Иммерсивные технологии -->
+    <section class="slide">
+        <div class="content">
+            <h2>Иммерсивные технологии (VR/AR)</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>🔮 Виртуальная реальность (VR)</h4>
+                <p>Полное погружение в виртуальную среду для практического обучения и симуляции сложных процессов</p>
+            </div>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>📱 Дополненная реальность (AR)</h4>
+                <p>Наложение цифровой информации на реальный мир для интерактивного обучения</p>
+            </div>
+            <div class="card">
+                <h4>✨ Применение</h4>
+                <p>Естественнонаучные дисциплины, технические профессии, медицинское обучение</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 18: Кейс-технология -->
+    <section class="slide">
+        <div class="content">
+            <h2>Кейс-технология (Case Study)</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>Суть метода:</h4>
+                <p>Анализ реальных производственных ситуаций и решение практических профессиональных задач</p>
+            </div>
+            <table style="font-size: 0.95rem; margin-top: 1rem;">
+                <tr>
+                    <th>Параметр</th>
+                    <th>Результат</th>
+                </tr>
+                <tr>
+                    <td>Усвоение материала</td>
+                    <td><strong>+22%</strong></td>
+                </tr>
+                <tr>
+                    <td>Оценка студентами</td>
+                    <td><strong>100%</strong> считают интересной и полезной</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+
+    <!-- Слайд 19: Нейросетевые технологии -->
+    <section class="slide">
+        <div class="content">
+            <h2>Нейросетевые технологии в образовании</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>Применение на уроках иностранного языка:</h4>
+                <p>Персонализированные траектории обучения, автоматическая проверка упражнений, адаптивная сложность заданий</p>
+            </div>
+            <div class="metric" style="width: 100%; padding: 1.5rem;">
+                <div class="metric-value">+15%-20%</div>
+                <div class="metric-label">Ускорение освоения материала при персонализированной траектории</div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #cbd5e1;"><strong>Вывод:</strong> Нейросети открывают новые горизонты в преподавании, позволяя создавать инновационные образовательные решения</p>
+        </div>
+    </section>
+
+    <!-- Слайд 20: Контекстное обучение -->
+    <section class="slide">
+        <div class="content">
+            <h2>Контекстное обучение</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>Принцип:</h4>
+                <p>Приобретение знаний и умений в условиях, максимально приближенных к реальной профессиональной деятельности</p>
+            </div>
+            <ul>
+                <li><strong>Практическая значимость:</strong> Связь между теорией и практикой</li>
+                <li><strong>Мотивация:</strong> Понимание полезности изучаемого материала</li>
+                <li><strong>Гуманитарные дисциплины:</strong> Особенно эффективно для развития коммуникативных навыков</li>
+                <li><strong>Технические дисциплины:</strong> Применение в производственных сценариях</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Слайд 21: Выводы и рекомендации -->
+    <section class="slide">
+        <div class="content">
+            <h2>Ключевые выводы</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <p><strong>1. Многоаспектность технологий:</strong> Классификация отражает разнообразие образовательных технологий и позволяет выбрать оптимальную стратегию</p>
+            </div>
+            <div class="card" style="margin-bottom: 1rem;">
+                <p><strong>2. Гибридные технологии:</strong> Сочетание традиционного и цифрового обучения показывает наибольшую эффективность</p>
+            </div>
+            <div class="card">
+                <p><strong>3. Педагогическое мастерство:</strong> Эффективность зависит не от самой технологии, а от грамотного её применения, направленного на развитие личности студента</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 22: Перспективы развития -->
+    <section class="slide">
+        <div class="content">
+            <h2>Перспективы развития СПО и ДОП</h2>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>Синтез лучших практик:</h4>
+                <p>Объединение традиций отечественной педагогики с возможностями цифровых технологий</p>
+            </div>
+            <div class="card" style="margin-bottom: 1rem;">
+                <h4>Гибкость программ:</h4>
+                <p>Обеспечение мобильности образовательных программ для оперативного реагирования на изменения рынка труда</p>
+            </div>
+            <div class="card">
+                <h4>Формирование специалистов:</h4>
+                <p>Подготовка конкурентоспособных профессионалов, готовых к постоянному профессиональному развитию</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Слайд 23: Направления дальнейших исследований -->
+    <section class="slide">
+        <div class="content">
+            <h2>Направления дальнейших исследований</h2>
+            <ul style="margin-top: 1.5rem;">
+                <li><strong>Профильная специфика:</strong> Эффективность технологий для разных профилей подготовки</li>
+                <li><strong>Методические рекомендации:</strong> Практические разработки для внедрения в образовательный процесс</li>
+                <li><strong>Региональные особенности:</strong> Адаптация под регионально-специфические требования</li>
+                <li><strong>Долгосрочный мониторинг:</strong> Отслеживание эффективности и развития soft skills выпускников</li>
+                <li><strong>Подготовка преподавателей:</strong> Развитие компетенций педагогов в использовании инновационных технологий</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Слайд 24: Завершающий слайд -->
+    <section class="slide title-slide">
+        <h1 style="font-size: 2.5rem;">Спасибо за внимание!</h1>
+        <p class="subtitle" style="font-size: 1.25rem;">Вопросы и обсуждение</p>
+        <div style="margin-top: 2rem; border-top: 2px solid #38bdf8; padding-top: 2rem;">
+            <p style="font-size: 0.95rem; color: #cbd5e1;">Образовательные технологии — это инвестиция в качество подготовки конкурентоспособных специалистов</p>
+        </div>
+    </section>
+
+</body>
+</html>
